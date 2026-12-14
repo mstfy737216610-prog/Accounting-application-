@@ -1,0 +1,8 @@
+{
+  "name": "محاسب",
+  "description": "نظام الكحلاني المحاسبي المتكامل لإدارة الفروع والمخازن والمبيعات أوفلاين أولاً مع مزامنة سحابية آمنة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

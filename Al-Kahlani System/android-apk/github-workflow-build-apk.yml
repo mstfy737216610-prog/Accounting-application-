@@ -1,0 +1,73 @@
+name: Build Al-Kahlani ERP APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies & build APK web bundle
+        run: |
+          npm ci
+          BUILD_APK=1 npm run build
+
+      - name: Copy web bundle into Android assets
+        run: |
+          rm -rf "نظام الكحلاني/android-apk/app/src/main/assets/www"
+          mkdir -p "نظام الكحلاني/android-apk/app/src/main/assets/www"
+          cp -r dist/. "نظام الكحلاني/android-apk/app/src/main/assets/www/"
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: نظام الكحلاني/android-apk
+        run: gradle assembleDebug --no-daemon
+
+      - name: Build Release APK (signed if secrets configured)
+        if: env.KEYSTORE_BASE64 != ''
+        working-directory: نظام الكحلاني/android-apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ALK_KEYSTORE_BASE64 }}
+          ALK_KEYSTORE_PASS: ${{ secrets.ALK_KEYSTORE_PASS }}
+          ALK_KEY_ALIAS: ${{ secrets.ALK_KEY_ALIAS }}
+          ALK_KEY_PASS: ${{ secrets.ALK_KEY_PASS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          export ALK_KEYSTORE_PATH="$PWD/release.keystore"
+          gradle assembleRelease --no-daemon
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlKahlani-ERP-Debug-APK
+          path: نظام الكحلاني/android-apk/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Release APK
+        if: env.KEYSTORE_BASE64 != ''
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ALK_KEYSTORE_BASE64 }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlKahlani-ERP-Release-APK
+          path: نظام الكحلاني/android-apk/app/build/outputs/apk/release/app-release.apk

@@ -1,0 +1,8 @@
+// Top-level build file — متوافق مع Java 17 و Gradle 8.7 في Termux و Android Studio
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

@@ -1,0 +1,1042 @@
+ 
+
+`HTTP ${resp.status}: ${errBody.slice(0, 200)}`;
+            console.error(`[Sync Error] Table: ${entry.tableName}, Status: ${resp.status}, Body:`, errBody);"""
+
+if re.search(pattern, code):
+    code = re.sub(pattern, replacement, code, count=1)
+    p.write_text(code, encoding='utf-8')
+    print("✅ تم تعديل دالة الإرسال لطباعة الخطأ الكامل.")
+else:
+    # بديل: البحث عن أي "lastError"
+    if 'entry.lastError' in code:
+        # نضيف طباعة قبل التعيين
+        code = code.replace(
+            'entry.lastError =',
+            'console.error(`[Sync~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo "🔧 [1/3] البحث عن مكان عرض الخطأ في شاشة المزامنة..."
+5
+if [ -f "dist/index.html" ]; then
+  bash android-apk/build-termux.sh debug 2>&1 | tail -8
+  cp android-apk/app/build/outputs/apk/debug/app-debug.apk ~/storage/downloads/app-debug.apk
+  echo "✅ APK جاهز: ~/storage/downloads/app-debug.apk"
+fi🔧 [1/3] البحث عن مكان عرض الخطأ في شاشة المزامنة...
+~/alkahlani/Al-Kahlani System $ grep -rn "errBody\|lastError\|HTTP \${resp.status}" components/ | head -20
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "🔧 [2/3] تعديل دالة الإرسال لطباعة الخطأ في الكونسول..."
+🔧 [2/3] تعديل دالة الإرسال لطباعة الخطأ في الكونسول...
+~/alkahlani/Al-Kahlani System $ # نبحث عن السطر الذي يعين lastError ونضيف طباعة الخطأ الكامل
+~/alkahlani/Al-Kahlani System $ python3 - << 'PYEOF'
+> from pathlib import Path
+> import re
+>
+> # تعديل cloudSyncService.ts لطباعة الخطأ
+> p = Path('utils/cloudSyncService.ts')
+> code = p.read_text(encoding='utf-8')
+>
+> # البحث عن أي مكان يتم فيه تعيين lastError
+> pattern = r"entry\.lastError = `HTTP \$\{resp\.status\}.*?`;"
+> replacement = """entry.lastError = `HTTP ${resp.status}: ${errBody.slice(0, 200)}`;
+>             console.error(`[Sync Error] Table: ${entry.tableName}, Status: ${resp.status}, Body:`, errBody);"""
+>
+> if re.search(pattern, code):
+>     code = re.sub(pattern, replacement, code, count=1)
+>     p.write_text(code, encoding='utf-8')
+>     print("✅ تم تعديل دالة الإرسال لطباعة الخطأ الكامل.")
+> else:
+>     # بديل: البحث عن أي "lastError"
+>     if 'entry.lastError' in code:
+>         # نضيف طباعة قبل التعيين
+>         code = code.replace(
+>             'entry.lastError =',
+>             'console.error(`[Sync Error] ${entry.tableName}: ${errBody}`);\n            entry.lastError ='
+>         )
+>         p.write_text(code, encoding='utf-8')
+>         print("✅ تم إضافة طباعة الخطأ (طريقة بديلة).")
+>     else:
+>         print("⚠️ لم يتم العثور على lastError، سنبحث في ملف آخر.")
+>
+> # تعديل واجهة المستخدم لعرض الخطأ
+> ui_files = ['components/SyncSettings.tsx', 'components/CloudSyncScreen.tsx', 'screens/SyncSettings.tsx']
+> for ui in ui_files:
+>     ui_path = Path(ui)
+>     if ui_path.exists():
+>         ui_code = ui_path.read_text(encoding='utf-8')
+>         # نبحث عن مكان عرض الخطأ في الواجهة
+>         if 'lastError' in ui_code or 'HTTP' in ui_code:
+>             print(f"✅ وجدنا ملف الواجهة: {ui}")
+>         break
+> PYEOF
+✅ تم تعديل دالة الإرسال لطباعة الخطأ الكامل.
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "🔧 [3/3] بناء الويب و APK..."
+🔧 [3/3] بناء الويب و APK...
+~/alkahlani/Al-Kahlani System $ rm -rf dist
+~/alkahlani/Al-Kahlani System $ npm run build 2>&1 | tail -5
+٦(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 45.67s
+~/alkahlani/Al-Kahlani System $ if [ -f "dist/index.html" ]; then
+>   bash android-apk/build-termux.sh debug 2>&1 | tail -8
+>   cp android-apk/app/build/outputs/apk/debug/app-debug.apk ~/storage/downloads/app-debug.apk
+>   echo "✅ APK جاهز: ~/storage/downloads/app-debug.apk"
+> fi٦
+>
+> ^C
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+جيل الدخول.');
+      console.log(`   tenant_id: ${tenantId}`);
+      console.log(`   user_id: ${userId}`);
+
+      // 2. جلب الفرع الرئيسي (للتأكد من وجوده)
+      const branchesRes = await fetch(`${SUPABASE_URL}/rest/v1/branches?select=id&limit=1`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` }
+      });
+      const branches = await branchesRes.json();
+      const branchId = branches[0]?.id || 'br-main';
+      console.log(`   branch_id: ${branchId}`);
+
+      // 3. محاولة إدراج موظف (لنرى رسالة الخطأ الفعلية)
+      console.log('\n🔍 محاولة إدراج موظف تجريبي...');
+      const testEmployee = {
+        id: 'test-emp-' + Date.now(),
+        global_id: '00000000-0000-4000-8000-' + Date.now().toString().padStart(12, '0').slice(0, 12),
+        tenant_id: tenantId,
+        user_id: userId,
+        branch_id: branchId,
+        role_id: 'role-default',
+        employee_number: 'TEST-EMP-001',
+        full_name: 'موظف تجريبي',
+        phone: '0000000000',
+        password_hash: 'hashed',
+        is_active: 1,
+        sync_flag: 1,
+        last_sync_time: Date.now(),
+        payload_json: { test: true },
+        created_at: new Date().toISOString(),
+        ~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ cat > "$TMPDIR/test_employee.js" << 'EOF'
+,
+        body: JSON.stringify([testEmployee])
+      });
+      const empBody = await empRes.text();
+      console.log(`   → حالة الإدراج: ${empRes.status}`);
+      console.log(`   → الرد: ${empBody}`);
+    } catch (e) {
+      console.log('❌ خطأ:', e.message);
+    }
+  });
+});
+EOF
+
+node "$TMPDIR/test_employee.js"> const readline = require('readline');
+> const rl = readline.createInterface({ input: process.stdin, output: process.stdout });>
+> const SUPABASE_URL = 'https://ysgiftuthmsztoedqeyy.supabase.co';
+> const SUPABASE_ANON_KEY = 'sb_publishable_0Wl9eSXuNxsZ_1MhTmpCpA_x2vrMX4e';
+>
+> rl.question('البريد: ', (email) => {
+>   rl.question('كلمة المرور: ', async (password) => {
+>     rl.close();
+>     try {
+>       // 1. تسجيل الدخول
+>       const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+>         method: 'POST',
+>         headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+>         body: JSON.stringify({ email, password })
+>       });
+>       const authData = await authRes.json();
+>       if (!authData.access_token) {
+>         console.log('❌ فشل تسجيل الدخول:', authData.error_description || authData.error);
+>         return;
+>       }
+>       const token = authData.access_token;
+>       const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());
+>       const tenantId = payload.app_metadata?.tenant_id || payload.user_metadata?.tenant_id;
+>       const userId = payload.app_metadata?.user_id || payload.user_metadata?.user_id;
+>
+>       console.log('✅ تم تسجيل الدخول.');
+>       console.log(`   tenant_id: ${tenantId}`);
+>       console.log(`   user_id: ${userId}`);
+>
+>       // 2. جلب الفرع الرئيسي (للتأكد من وجوده)
+>       const branchesRes = await fetch(`${SUPABASE_URL}/rest/v1/branches?select=id&limit=1`, {
+>         headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` }
+>       });
+>       const branches = await branchesRes.json();
+>       const branchId = branches[0]?.id || 'br-main';
+>       console.log(`   branch_id: ${branchId}`);
+>
+>       // 3. محاولة إدراج موظف (لنرى رسالة الخطأ الفعلية)
+>       console.log('\n🔍 محاولة إدراج موظف تجريبي...');
+>       const testEmployee = {
+>         id: 'test-emp-' + Date.now(),
+>         global_id: '00000000-0000-4000-8000-' + Date.now().toString().padStart(12, '0').slice(0, 12),
+>         tenant_id: tenantId,
+>         user_id: userId,
+>         branch_id: branchId,
+>         role_id: 'role-default',
+>         employee_number: 'TEST-EMP-001',
+>         full_name: 'موظف تجريبي',
+>         phone: '0000000000',
+>         password_hash: 'hashed',
+>         is_active: 1,
+>         sync_flag: 1,
+>         last_sync_time: Date.now(),
+>         payload_json: { test: true },
+>         created_at: new Date().toISOString(),
+>         updated_at: new Date().toISOString()
+>       };
+>
+>       const empRes = await fetch(`${SUPABASE_URL}/rest/v1/employees?on_conflict=id`, {>         method: 'POST',
+>         headers: {
+>           apikey: SUPABASE_ANON_KEY,
+>           Authorization: `Bearer ${token}`,
+>           'Content-Type': 'application/json',
+>           Prefer: 'resolution=merge-duplicates'
+>         },
+>         body: JSON.stringify([testEmployee])
+>       });
+>       const empBody = await empRes.text();
+>       console.log(`   → حالة الإدراج: ${empRes.status}`);
+>       console.log(`   → الرد: ${empBody}`);
+>     } catch (e) {
+>       console.log('❌ خطأ:', e.message);
+>     }
+>   });
+> });
+> EOF
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ node "$TMPDIR/test_employee.js"
+البريد: البريد: hhshh@gmail.com
+كلمة المرور: mstfy737
+❌ فشل تسجيل الدخول: undefined
+~/alkahlani/Al-Kahlani System $ node "$TMPDIR/test_employee.js"
+البريد: hhshh@gmail.com
+كلمة المرور: mstfy737
+❌ خطأ: fetch failed
+~/alkahlani/Al-Kahlani System $ node "$TMPDIR/test_employee.js"
+البريد: hhshh@gmail.com
+كلمة المرور: mstfy737
+✅ تم تسجيل الدخول.
+   tenant_id: uid-99831106-1d8d-4ff7-af8f-1f57c7b545d4
+   user_id: uid-99831106-1d8d-4ff7-af8f-1f57c7b545d4
+   branch_id: test-branch-1797171995810
+
+🔍 محاولة إدراج موظف تجريبي...
+   → حالة الإدراج: 201
+   → الرد:
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+"
+find . -type f \( -name "*.ts" -o -name "*.tsx" \) -not -path "./node_modules/*" -not -path "./dist/*" | grep -i "cloud" | sort
+
+echo ""
+echo "📁 [3] الملفات التي تحتوي على 'supabase' في الاسم:"
+find . -type f \( -name "*.ts" -o -name "*.tsx" \) -not -path "./node_modules/*" -not -path "./dist/*" | grep -i "supabase" | sort
+
+echo ""
+echo "=========================================="
+echo "🔍 [4] أين يتم استدعاء buildSupabaseUpsertRow؟"
+echo "=========================================="
+grep -rn "buildSupabaseUpsertRow" --include="*.ts" --include="*.tsx" . | grep -v node_modules
+
+echo ""
+echo "=========================================="
+echo "🔍 [5] أين يتم إرسال الطلبات إلى Supabase (fetch)؟"
+echo "=========================================="
+grep -rn "fetch.*supabase\|fetch.*rest/v1\|fetch.*auth/v1" --include="*.ts" --include="*.tsx" . | grep -v node_module~/alkahlani/Al-Kahlani System $
+========="
+grep -rn "lastError\|HTTP \${resp.status}" --include="*.ts" --include="*.tsx" . | grep -v node_modules | head -20
+
+echo ""
+echo "=====================~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 خريطة المشروع: أين تحدث المزامنة؟"
+🔍 خريطة المشروع: أين تحدث المزامنة؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+ry_ite~/alkahlani/Al-Kahlani System $ echo "📁 [1] الملفات التي تحتوي على 'sync' في الاسم:"
+📁 [1] الملفات التي تحتوي على 'sync' في الاسم:
+~/alkahlani/Al-Kahlani System $ find . -type f \( -name "*.ts" -o -name "*.tsx" \) -not -path "./node_modules/*" -not -path "./dist/*" | grep -i "sync" | sort
+./components/SyncMergeView.tsx
+./utils/backupSyncEngine.test.ts
+./utils/backupSyncEngine.ts
+./utils/cloudSyncService.ts
+./utils/offlineSyncArch.test.ts
+./utils/syncEngine.test.ts
+./utils/syncEngine.ts
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "📁 [2] الملفات التي تحتوي على 'cloud' في الاسم:"
+📁 [2] الملفات التي تحتوي على 'cloud' في الاسم:
+~/alkahlani/Al-Kahlani System $ find . -type f \( -name "*.ts" -o -name "*.tsx" \) -not -path "./node_modules/*" -not -path "./dist/*" | grep -i "cloud" | sort
+./utils/cloudSyncService.ts
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "📁 [3] الملفات التي تحتوي على 'supabase' في الاسم:"
+📁 [3] الملفات التي تحتوي على 'supabase' في الاسم:
+~/alkahlani/Al-Kahlani System $ find . -type f \( -name "*.ts" -o -name "*.tsx" \) -not -path "./node_modules/*" -not -path "./dist/*" | grep -i "supabase" | sort
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [4] أين يتم استدعاء buildSupabaseUpsertRow؟"
+🔍 [4] أين يتم استدعاء buildSupabaseUpsertRow؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -rn "buildSupabaseUpsertRow" --include="*.ts" --include="*.tsx" . | grep -v node_modules
+./utils/cloudSyncService.ts:703:export function buildSupabaseUpsertRow(params: {
+./utils/cloudSyncService.ts:1386:          const rowPayload = buildSupabaseUpsertRow({
+./utils/offlineSyncArch.test.ts:6:  buildSupabaseUpsertRow,
+./utils/offlineSyncArch.test.ts:490:test('buildSupabaseUpsertRow populates NOT NULL columns for all 16 syncable tables including users/branches/roles/employees/invoices', () => {
+./utils/offlineSyncArch.test.ts:492:    const row = buildSupabaseUpsertRow({
+./utils/offlineSyncArch.test.ts:514:  const userRow = buildSupabaseUpsertRow({
+./utils/offlineSyncArch.test.ts:528:  const brRow = buildSupabaseUpsertRow({
+./utils/offlineSyncArch.test.ts:643:test('buildSupabaseUpsertRow strips raw password/pin fields on push and verifyOwnerPortalCredentials recognizes owner email/phone', async () => {
+./utils/offlineSyncArch.test.ts:644:  const pushedUser = buildSupabaseUpsertRow({
+./utils/offlineSyncArch.test.ts:711:  const branchRow = buildSupabaseUpsertRow({
+./utils/offlineSyncArch.test.ts:729:  const whRow = buildSupabaseUpsertRow({
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [5] أين يتم إرسال الطلبات إلى Supabase (fetch)؟"
+🔍 [5] أين يتم إرسال الطلبات إلى Supabase (fetch)؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -rn "fetch.*supabase\|fetch.*rest/v1\|fetch.*auth/v1" --include="*.ts" --include="*.tsx" . | grep -v node_modules | head -20
+./utils/cloudSyncService.ts:803:    const resp = await fetchFn(`${cleanUrl}/auth/v1/token?grant_type=password`, {
+./utils/cloudSyncService.ts:875:    const signupResp = await fetchFn(`${cleanUrl}/auth/v1/signup`, {
+./utils/cloudSyncService.ts:934:    const resp = await fetchFn(`${cleanUrl}/auth/v1/token?grant_type=refresh_token`, {
+./utils/cloudSyncService.ts:1006:    const resp = await fetchFn(`${cleanUrl}/rest/v1/rpc/verify_and_join_branch`, {
+./utils/cloudSyncService.ts:1084:    const resp = await fetchFn(`${cleanUrl}/rest/v1/subscriptions?order=created_at.desc`, {
+./utils/cloudSyncService.ts:1166:    const resp = await fetchFn(`${cleanUrl}/rest/v1/subscriptions?on_conflict=id`, {
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [6] أين يتم عرض الخطأ في الواجهة (lastError)؟"
+🔍 [6] أين يتم عرض الخطأ في الواجهة (lastError)؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -rn "lastError\|HTTP \${resp.status}" --include="*.ts" --include="*.tsx" . | grep -v node_modules | head -20
+./types/accounting.ts:1493:  lastError?: string;
+./utils/cloudSyncService.ts:671:  failedOutboxUpdates?: Record<string, { retryCount: number; lastError: string; updatedAt: string }>;
+./utils/cloudSyncService.ts:826:        error: data.error_description || data.msg || `فشل مصادقة Supabase (HTTP ${resp.status}).`,
+./utils/cloudSyncService.ts:952:        error: data.error_description || `تعذر تجديد جلسة المزامنة (HTTP ${resp.status}).`,
+./utils/cloudSyncService.ts:1036:        error: data?.message || data?.error || `تعذر التحقق من رمز الدخول من السحابة (HTTP ${resp.status}).`,
+./utils/cloudSyncService.ts:1089:      return { ok: false, error: `HTTP ${resp.status}` };
+./utils/cloudSyncService.ts:1173:    if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+./utils/cloudSyncService.ts:1200:    if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+./utils/cloudSyncService.ts:1342:    const failedOutboxUpdates: Record<string, { retryCount: number; lastError: string; updatedAt: string }> = {};
+./utils/cloudSyncService.ts:1374:            entry.lastError = `HTTP ${resp.status}: ${errBody.slice(0, 200)}`;
+./utils/cloudSyncService.ts:1379:              lastError: entry.lastError,
+./utils/cloudSyncService.ts:1382:            errorNotes.push(`${entry.tableName}: HTTP ${resp.status}`);
+./utils/cloudSyncService.ts:1418:            entry.lastError = `HTTP ${resp.status}${errBody ? `: ${errBody.slice(0, 80)}` : ''}`;
+./utils/cloudSyncService.ts:1421:              lastError: entry.lastError,
+./utils/cloudSyncService.ts:1424:            errorNotes.push(`${entry.tableName}: HTTP ${resp.status}`);
+./utils/cloudSyncService.ts:1430:        entry.lastError = err instanceof Error ? err.message : 'network_error';
+./utils/cloudSyncService.ts:1433:          lastError: entry.lastError,
+./utils/cloudSyncService.ts:1436:        errorNotes.push(`${entry.tableName}: ${entry.lastError}`);
+./utils/cloudSyncService.ts:1661:          lastError: fail.lastError,
+./utils/driveTransfer.ts:424:  let lastError = 'تعذّر تنزيل الملف من الرابط.';
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [7] أين يتم تحديد جدول 'inventory_items' أو 'employees'؟"
+🔍 [7] أين يتم تحديد جدول 'inventory_items' أو 'employees'؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -rn "inventory_items\|'employees'" --include="*.ts" --include="*.tsx" . | grep -v node_modules | head -20
+./context/StoreContext.tsx:2955:          tableName: 'inventory_items',
+./context/StoreContext.tsx:3170:          tableName: 'inventory_items',
+./context/StoreContext.tsx:4571:          tableName: 'inventory_items',
+./context/StoreContext.tsx:4611:          tableName: 'inventory_items',
+./context/StoreContext.tsx:4652:        tableName: 'inventory_items',
+./context/StoreContext.tsx:6673:        tableName: 'employees',
+./context/StoreContext.tsx:6705:        tableName: 'employees',
+./context/StoreContext.tsx:6857:          tableName: 'employees',
+./utils/cloudSyncService.ts:31:  'employees',
+./utils/cloudSyncService.ts:37:  'inventory_items',
+./utils/cloudSyncService.ts:61:  inventory_items: 'الأصناف والمخزون (inventory_items)',
+./utils/cloudSyncService.ts:560:    tableName: 'employees',
+./utils/cloudSyncService.ts:761:  } else if (params.tableName === 'employees') {
+./utils/cloudSyncService.ts:769:  } else if (params.tableName === 'inventory_items') {
+./utils/cloudSyncService.ts:1217:    case 'employees':
+./utils/cloudSyncService.ts:1218:      return 'employees';
+./utils/cloudSyncService.ts:1228:    case 'inventory_items':
+./utils/sqliteBinary.ts:251:      CREATE TABLE IF NOT EXISTS inventory_items (id TEXT PRIMARY KEY, code TEXT, barcode TEXT, name TEXT NOT NULL, unit TEXT, item_type TEXT, cost_price REAL, sell_price REAL, reorder_level REAL, global_id TEXT UNIQUE, sync_flag INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT, last_sync_time INTEGER, user_id TEXT, branch_id TEXT);
+./utils/sqliteBinary.ts:402:      'INSERT OR REPLACE INTO inventory_items VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [8] هل توجد ملفات أخرى تعالج المزامنة؟"
+🔍 [8] هل توجد ملفات أخرى تعالج المزامنة؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -rln "outbox\|syncQueue\|pendingSync\|syncPending" --include="*.ts" --include="*.tsx" . | grep -v node_modules
+./components/DashboardView.tsx
+./components/Layout.tsx
+./components/SyncMergeView.tsx
+./context/StoreContext.tsx
+./utils/cloudSyncService.ts
+./utils/offlineSyncArch.test.ts
+./utils/sqliteBinary.ts
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "✅ انتهى المسح."
+✅ انتهى المسح.
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [1] كيف يتم استدعاء الدالة (السطر 1370-1400)؟"
+🔍 [1] كيف يتم استدعاء الدالة (السطر 1370-1400)؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ sed -n '1370,1400p' utils/cloudSyncService.ts
+            entry.updatedAt = nowIso;
+          } else {
+            entry.status = 'failed';
+            entry.retryCount += 1;
+            entry.lastError = `HTTP ${resp.status}: ${errBody.slice(0, 200)}`;
+            console.error(`[Sync Error] Table: ${entry.tableName}, Status: ${resp.status}, Body:`, errBody);
+            console.error(`[Sync Error] Table: ${entry.tableName}, Status: ${resp.status}, Body:`, errBody);
+            failedOutboxUpdates[entry.globalId] = {
+              retryCount: entry.retryCount,
+              lastError: entry.lastError,
+              updatedAt: nowIso,
+            };
+            errorNotes.push(`${entry.tableName}: HTTP ${resp.status}`);
+          }
+        } else {
+          const parsedPayload = JSON.parse(entry.payloadJson) as Record<string, unknown>;
+          const rowPayload = buildSupabaseUpsertRow({
+            tableName: entry.tableName as SyncableTableName,
+            parsedPayload,
+            recordId: entry.recordId,
+            globalId: entry.globalId,
+            ownerUserId,
+            tenantId,
+            branchId: entry.branchId || String(parsedPayload.branchId || ''),
+            nowIso,
+            trustedMs,
+          });
+          const resp = await fetchWithAutoRefresh(
+            `${supabaseUrl}/rest/v1/${entry.tableName}?on_conflict=global_id`,
+            {
+              method: 'POST',
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [2] كيف يتم معالجة الخطأ (السطر 1400-1440)؟"
+🔍 [2] كيف يتم معالجة الخطأ (السطر 1400-1440)؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ sed -n '1400,1440p' utils/cloudSyncService.ts
+              method: 'POST',
+              headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+              body: JSON.stringify([rowPayload]),
+            }
+          );
+          if (resp.ok || (isOptionalInfrastructureTable && resp.status === 404)) {
+            if (isOptionalInfrastructureTable && resp.status === 404) {
+              unavailableOptionalRemoteTables.add(entry.tableName);
+            } else {
+              pushedCount++;
+            }
+            confirmedGlobalIds.add(entry.globalId);
+            entry.status = 'synced';
+            entry.updatedAt = nowIso;
+          } else {
+            const errBody = await resp.text().catch(() => '');
+            entry.status = 'failed';
+            entry.retryCount += 1;
+            entry.lastError = `HTTP ${resp.status}${errBody ? `: ${errBody.slice(0, 80)}` : ''}`;
+            failedOutboxUpdates[entry.globalId] = {
+              retryCount: entry.retryCount,
+              lastError: entry.lastError,
+              updatedAt: nowIso,
+            };
+            errorNotes.push(`${entry.tableName}: HTTP ${resp.status}`);
+          }
+        }
+      } catch (err) {
+        entry.status = 'failed';
+        entry.retryCount += 1;
+        entry.lastError = err instanceof Error ? err.message : 'network_error';
+        failedOutboxUpdates[entry.globalId] = {
+          retryCount: entry.retryCount,
+          lastError: entry.lastError,
+          updatedAt: nowIso,
+        };
+        errorNotes.push(`${entry.tableName}: ${entry.lastError}`);
+      }
+    }
+
+    // 2. PULL PHASE (Differential fetch by user_id & updated_at > last_sync_time)
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [3] كيف تُبنى البيانات قبل الإرسال؟ (السطر 1360-1390)"
+🔍 [3] كيف تُبنى البيانات قبل الإرسال؟ (السطر 1360-1390)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ sed -n '1355,1395p' utils/cloudSyncService.ts
+      }
+      try {
+        if (entry.operation === 'DELETE') {
+          const resp = await fetchWithAutoRefresh(
+            `${supabaseUrl}/rest/v1/${entry.tableName}?global_id=eq.${encodeURIComponent(entry.globalId)}&user_id=eq.${encodeURIComponent(ownerUserId)}`,
+            { method: 'DELETE' }
+          );
+          if (resp.ok || (isOptionalInfrastructureTable && resp.status === 404)) {
+            if (isOptionalInfrastructureTable && resp.status === 404) {
+              unavailableOptionalRemoteTables.add(entry.tableName);
+            } else {
+              deletedCount++;
+            }
+            confirmedGlobalIds.add(entry.globalId);
+            entry.status = 'synced';
+            entry.updatedAt = nowIso;
+          } else {
+            entry.status = 'failed';
+            entry.retryCount += 1;
+            entry.lastError = `HTTP ${resp.status}: ${errBody.slice(0, 200)}`;
+            console.error(`[Sync Error] Table: ${entry.tableName}, Status: ${resp.status}, Body:`, errBody);
+            console.error(`[Sync Error] Table: ${entry.tableName}, Status: ${resp.status}, Body:`, errBody);
+            failedOutboxUpdates[entry.globalId] = {
+              retryCount: entry.retryCount,
+              lastError: entry.lastError,
+              updatedAt: nowIso,
+            };
+            errorNotes.push(`${entry.tableName}: HTTP ${resp.status}`);
+          }
+        } else {
+          const parsedPayload = JSON.parse(entry.payloadJson) as Record<string, unknown>;
+          const rowPayload = buildSupabaseUpsertRow({
+            tableName: entry.tableName as SyncableTableName,
+            parsedPayload,
+            recordId: entry.recordId,
+            globalId: entry.globalId,
+            ownerUserId,
+            tenantId,
+            branchId: entry.branchId || String(parsedPayload.branchId || ''),
+            nowIso,
+            trustedMs,
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [4] ما هي البيانات التي تُرسل من StoreContext (السطر 6650-6720)؟"
+🔍 [4] ما هي البيانات التي تُرسل من StoreContext (السطر 6650-6720)؟
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ sed -n '6650,6720p' context/StoreContext.tsx
+    if (!input.fullName.trim()) return { ok: false, error: 'يرجى إدخال اسم الموظف.' };
+    const existing = input.id ? state.employees.find((e) => e.id === input.id) : undefined;
+    const id = input.id || makeId('emp');
+    const targetBranchId = input.branchId || existing?.branchId || workingBranchId;
+    if (!hasBranchPermission(currentUser, targetBranchId, 'canManageAttendance')) {
+      return { ok: false, error: 'لا تملك صلاحية إدارة الموظفين والدوام في هذا الفرع.' };
+    }
+    const nowIso = getTrustedIsoTimestamp();
+    const ownerUid = resolveOwnerUserId(state);
+    const record: EmployeeRecord = stampSyncMetadata(
+      {
+        ...existing,
+        ...input,
+        id,
+        branchId: targetBranchId,
+        employeeNumber: input.employeeNumber?.trim() || existing?.employeeNumber || `EMP-${String(state.employees.length + 1).padStart(3, '0')}`,
+      },
+      { userId: ownerUid, branchId: targetBranchId, syncFlag: 0, nowIso }
+    );
+    setState((prev) => ({
+      ...prev,
+      employees: input.id ? prev.employees.map((e) => (e.id === id ? record : e)) : [...prev.employees, record],
+      syncOutbox: enqueueOutboxEntry(prev.syncOutbox, {
+        tableName: 'employees',
+        operation: input.id ? 'UPDATE' : 'INSERT',
+        recordId: record.id,
+        globalId: record.globalId!,
+        payload: record,
+        userId: ownerUid,
+        branchId: targetBranchId,
+        nowIso,
+      }),
+      auditLogs: [
+        makeAudit(currentUser, input.id ? 'update' : 'create', 'موظف (رواتب)', id, record.fullName, null, `أساسي: ${record.baseSalary} | بدلات: ${record.allowances}`, targetBranchId),
+        ...prev.auditLogs,
+      ],
+    }));
+    pushToast('success', `تم حفظ بيانات الموظف ${record.fullName}.`);
+    return { ok: true };
+  };
+
+  const deleteEmployee = (id: string) => {
+    if (!currentUser) return;
+    const existing = state.employees.find((e) => e.id === id);
+    if (!existing) return;
+    if (!hasBranchPermission(currentUser, existing.branchId, 'canManageAttendance')) {
+      pushToast('error', 'لا تملك صلاحية حذف سجلات الموظفين في هذا الفرع.');
+      return;
+    }
+    const nowIso = getTrustedIsoTimestamp();
+    const ownerUid = resolveOwnerUserId(state);
+    setState((prev) => ({
+      ...prev,
+      employees: prev.employees.filter((e) => e.id !== id),
+      syncOutbox: enqueueOutboxEntry(prev.syncOutbox, {
+        tableName: 'employees',
+        operation: 'DELETE',
+        recordId: existing.id,
+        globalId: existing.globalId || existing.id,
+        payload: { id: existing.id, globalId: existing.globalId || existing.id, syncFlag: 2 },
+        userId: ownerUid,
+        branchId: existing.branchId,
+        nowIso,
+      }),
+    }));
+    pushToast('info', 'تم حذف سجل الموظف.');
+  };
+
+  const postMonthlyPayroll = (
+    monthIso: string,
+    options?: { applyAttendanceAdjustments?: boolean; customAdjustments?: Record<string, number> }
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo "🔧 [1/4] إصلاح السطر 1400 (تحويل on_conflict إلى id)..."
+🔧 [1/4] إصلاح السطر 1400 (تحويل on_conflict إلى id)...
+~/alkahlani/Al-Kahlani System $ sed -i "s/?on_conflict=global_id/?on_conflict=id/g" utils/cloudSyncService.ts
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "🔧 [2/4] التحقق من الإصلاح (يجب أن يظهر on_conflict=id)..."
+🔧 [2/4] التحقق من الإصلاح (يجب أن يظهر on_conflict=id)...
+~/alkahlani/Al-Kahlani System $ grep -n "on_conflict=" utils/cloudSyncService.ts
+1166:    const resp = await fetchFn(`${cleanUrl}/rest/v1/subscriptions?on_conflict=id`, {
+1398:            `${supabaseUrl}/rest/v1/${entry.tableName}?on_conflict=id`,
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "🔧 [3/4] بناء الويب..."
+🔧 [3/4] بناء الويب...
+~/alkahlani/Al-Kahlani System $ rm -rf dist
+~/alkahlani/Al-Kahlani System $ npm run build 2>&1 | tail -5
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 21.18s
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "🔧 [4/4] بناء APK..."
+🔧 [4/4] بناء APK...
+~/alkahlani/Al-Kahlani System $ if [ -f "dist/index.html" ]; then
+>   bash android-apk/build-termux.sh debug 2>&1 | tail -8
+>   cp android-apk/app/build/outputs/apk/debug/app-debug.apk ~/storage/downloads/app-debug.apk
+>   echo "✅ APK جاهز: ~/storage/downloads/app-debug.apk"
+> fi
+
+BUILD SUCCESSFUL in 1m 22s
+34 actionable tasks: 4 executed, 30 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
+
+✅ تم بناء الـ APK بنجاح!
+   المسار الداخلي: /data/data/com.termux/files/home/alkahlani/Al-Kahlani System/android-apk/app/build/outputs/apk/debug/app-debug.apk
+📱 تم نسخ التطبيق إلى مجلد التنزيلات: Download/app-debug.apk
+✅ APK جاهز: ~/storage/downloads/app-debug.apk
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [1] دالة إنشاء حساب مشترك جديد (registerOwner)"🔍 [1] دالة إنشاء حساب مشترك جديد (registerOwner)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n -A 60 "const registerOwner" context/StoreContext.tsx | head -80
+2004:  const registerOwner: StoreContextValue['registerOwner'] = async (input) => {
+2005-    const res = registerOwnerAccountInState({
+2006-      state: stateRef.current,
+2007-      fullName: input.fullName,
+2008-      countryCode: input.countryCode,
+2009-      phone: input.phone,
+2010-      email: input.email,
+2011-      password: input.password,
+2012-      storeName: input.storeName,
+2013-    });
+2014-    if (!res.ok || !res.nextState || !res.ownerUser || !res.mainBranch) {
+2015-      return { ok: false, error: res.error || 'تعذر تسجيل حساب المالك.' };
+2016-    }
+2017-    let finalState = res.nextState;
+2018-    const ownerUserId = res.ownerUser.userId || res.ownerUser.id;
+2019-    const authEmail =
+2020-      (input.email || '').trim().toLowerCase() ||
+2021-      res.ownerUser.email ||
+2022-      derivePhoneAuthEmail(input.countryCode, input.phone);
+2023-
+2024-    // Silent background Supabase Auth signup + login when online
+2025-    const resolved = resolveSupabaseConfig(finalState.settings.syncConfig);
+2026-    if (resolved.supabaseUrl && resolved.supabaseAnonKey && connectivity.isOnline && authEmail) {
+2027-      const cloudPass = input.password.trim().length >= 6 ? input.password.trim() : `${input.password.trim()}#ak00`;
+2028-      const authRes = await ensureSupabaseAuthSession({
+2029-        supabaseUrl: resolved.supabaseUrl,
+2030-        supabaseAnonKey: resolved.supabaseAnonKey,
+2031-        email: authEmail,
+2032-        password: cloudPass,
+2033-        metadata: {
+2034-          full_name: input.fullName.trim(),
+2035-          phone: `${input.countryCode.trim()}${input.phone.trim()}`,
+2036-          user_id: ownerUserId,
+2037-          tenant_id: ownerUserId,
+2038-        },
+2039-      });
+2040-      if (authRes.ok) {
+2041-        const remoteUid = authRes.session.userId;
+2042-        const tenantUid = remoteUid || ownerUserId;
+2043-        finalState = {
+2044-          ...finalState,
+2045-          users: remoteUid
+2046-            ? finalState.users.map((u) =>
+2047-                u.id === res.ownerUser!.id ? { ...u, userId: remoteUid, tenantId: tenantUid } : u
+2048-              )
+2049-            : finalState.users,
+2050-          branches: remoteUid
+2051-            ? finalState.branches.map((b) =>
+2052-                b.id === res.mainBranch!.id ? { ...b, userId: remoteUid, tenantId: tenantUid } : b
+2053-              )
+2054-            : finalState.branches,
+2055-          employees: remoteUid
+2056-            ? (finalState.employees || []).map((emp) => ({ ...emp, userId: remoteUid }))
+2057-            : finalState.employees,
+2058-          warehouses: remoteUid
+2059-            ? (finalState.warehouses || []).map((w) => ({ ...w, userId: remoteUid }))
+2060-            : finalState.warehouses,
+2061-          cashboxes: remoteUid
+2062-            ? (finalState.cashboxes || []).map((c) => ({ ...c, userId: remoteUid }))
+2063-            : finalState.cashboxes,
+2064-          roles: remoteUid
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [2] دالة تسجيل الدخول (login)"
+🔍 [2] دالة تسجيل الدخول (login)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n -A 40 "const login = " context/StoreContext.tsx | head -60
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [3] دالة ربط الفرع (joinBranchWithKey)"
+🔍 [3] دالة ربط الفرع (joinBranchWithKey)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n -A 50 "const joinBranchWithKey" context/StoreContext.tsx | head -70
+1214:  const joinBranchWithKey: StoreContextValue['joinBranchWithKey'] = async (rawJoinKey) => {
+1215-    const cleanKey = normalizeBranchJoinKey(rawJoinKey);
+1216-    if (!cleanKey) {
+1217-      return { ok: false, error: 'يرجى إدخال رمز الدخول المؤقت للفرع.' };
+1218-    }
+1219-    const resolved = resolveSupabaseConfig(stateRef.current.settings.syncConfig);
+1220-    const remoteRes = await verifyBranchJoinKeyRemote({
+1221-      supabaseUrl: resolved.supabaseUrl,
+1222-      supabaseAnonKey: resolved.supabaseAnonKey,
+1223-      joinKey: cleanKey,
+1224-    });
+1225-
+1226-    const nowIso = getTrustedIsoTimestamp();
+1227-
+1228-    const mergeByIdOrGlobal = <T extends { id: string; globalId?: string }>(
+1229-      localRows: T[],
+1230-      remoteRows: T[]
+1231-    ): T[] => {
+1232-      if (remoteRows.length === 0) return localRows;
+1233-      const map = new Map<string, T>();
+1234-      for (const item of localRows) map.set(item.globalId || item.id, item);
+1235-      for (const item of remoteRows) map.set(item.globalId || item.id, item);
+1236-      return Array.from(map.values());
+1237-    };
+1238-
+1239-    const pickAndAutoLoginBranchUser = (
+1240-      branch: Branch,
+1241-      candidateUsers: UserAccount[],
+1242-      defaultTenantUid: string
+1243-    ) => {
+1244-      const branchActiveUsers = candidateUsers.filter(
+1245-        (u) => u.branchId === branch.id && u.isActive !== false && u.role !== 'admin'
+1246-      );
+1247-      const branchAnyActive = candidateUsers.filter(
+1248-        (u) => u.branchId === branch.id && u.isActive !== false
+1249-      );
+1250-      let operator: UserAccount | undefined =
+1251-        branchActiveUsers.find((u) => u.role === 'branch_manager') ||
+1252-        branchActiveUsers[0] ||
+1253-        branchAnyActive[0];
+1254-
+1255-      let provisionedOperator: UserAccount | null = null;
+1256-      if (!operator) {
+1257-        provisionedOperator = {
+1258-          id: `usr-branch-${branch.id}`,
+1259-          globalId: generateUuid(),
+1260-          tenantId: defaultTenantUid,
+1261-          userId: defaultTenantUid,
+1262-          username: `branch_${branch.code || branch.id}`,
+1263-          password: '',
+1264-          fullName: `موظف ${branch.name}`,
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [4] دالة buildSupabaseUpsertRow (النسخة الحالية)"
+🔍 [4] دالة buildSupabaseUpsertRow (النسخة الحالية)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ sed -n '/export function buildSupabaseUpsertRow/,/^}/p' utils/cloudSyncService.ts
+export function buildSupabaseUpsertRow(params: {
+  tableName: SyncableTableName;
+  parsedPayload: Record<string, unknown>;
+  recordId: string;
+  globalId: string;
+  ownerUserId: string;
+  tenantId: string;
+  branchId: string;
+  nowIso: string;
+}): Record<string, unknown> {
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [5] كيف تُرسل البيانات (fetch) في دالة runCloudSyncNow"
+🔍 [5] كيف تُرسل البيانات (fetch) في دالة runCloudSyncNow
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n -B 5 -A 25 "on_conflict=" utils/cloudSyncService.ts | head -60
+1161-    notes: s.notes || '',
+1162-    updated_at: nowIso,
+1163-    payload_json: s,
+1164-  };
+1165-  try {
+1166:    const resp = await fetchFn(`${cleanUrl}/rest/v1/subscriptions?on_conflict=id`, {
+1167-      method: 'POST',
+1168-      headers: buildSupabaseHeaders(anonKey, params.accessToken, {
+1169-        Prefer: 'resolution=merge-duplicates,return=minimal',
+1170-      }),
+1171-      body: JSON.stringify([row]),
+1172-    });
+1173-    if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+1174-    return { ok: true };
+1175-  } catch (err) {
+1176-    return { ok: false, error: err instanceof Error ? err.message : 'network_error' };
+1177-  }
+1178-}
+1179-
+1180-export async function deleteRemoteSubscription(params: {
+1181-  supabaseUrl?: string;
+1182-  supabaseAnonKey?: string;
+1183-  accessToken?: string;
+1184-  id: string;
+1185-  fetchImpl?: typeof fetch;
+1186-}): Promise<{ ok: boolean; error?: string }> {
+1187-  const cleanUrl = (params.supabaseUrl || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
+1188-  const anonKey = (params.supabaseAnonKey || DEFAULT_SUPABASE_PUBLISHABLE_KEY).trim();
+1189-  const fetchFn = params.fetchImpl || (typeof fetch !== 'undefined' ? fetch : undefined);
+1190-  if (!fetchFn) return { ok: false, error: 'fetch unavailable' };
+1191-
+--
+1393-            branchId: entry.branchId || String(parsedPayload.branchId || ''),
+1394-            nowIso,
+1395-            trustedMs,
+1396-          });
+1397-          const resp = await fetchWithAutoRefresh(
+1398:            `${supabaseUrl}/rest/v1/${entry.tableName}?on_conflict=id`,
+1399-            {
+1400-              method: 'POST',
+1401-              headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+1402-              body: JSON.stringify([rowPayload]),
+1403-            }
+1404-          );
+1405-          if (resp.ok || (isOptionalInfrastructureTable && resp.status === 404)) {
+1406-            if (isOptionalInfrastructureTable && resp.status === 404) {
+1407-              unavailableOptionalRemoteTables.add(entry.tableName);
+1408-            } else {
+1409-              pushedCount++;
+1410-            }
+1411-            confirmedGlobalIds.add(entry.globalId);
+1412-            entry.status = 'synced';
+1413-            entry.updatedAt = nowIso;
+1414-          } else {
+1415-            const errBody = await resp.text().catch(() => '');
+1416-            entry.status = 'failed';
+1417-            entry.retryCount += 1;
+1418-            entry.lastError = `HTTP ${resp.status}${errBody ? `: ${errBody.slice(0, 80)}` : ''}`;
+1419-            failedOutboxUpdates[entry.globalId] = {
+1420-              retryCount: entry.retryCount,
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [6] كيف تُحفظ البيانات في Outbox (enqueueOutboxEntry)"
+🔍 [6] كيف تُحفظ البيانات في Outbox (enqueueOutboxEntry)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n -A 30 "function enqueueOutboxEntry" utils/cloudSyncService.ts context/StoreContext.tsx 2>/dev/null | head -40
+utils/cloudSyncService.ts:268:export function enqueueOutboxEntry(
+utils/cloudSyncService.ts-269-  existingOutbox: SyncOutboxEntry[] | undefined,
+utils/cloudSyncService.ts-270-  params: {
+utils/cloudSyncService.ts-271-    tableName: SyncableTableName;
+utils/cloudSyncService.ts-272-    operation: SyncOutboxOperation;
+utils/cloudSyncService.ts-273-    recordId: string;
+utils/cloudSyncService.ts-274-    globalId: string;
+utils/cloudSyncService.ts-275-    payload: unknown;
+utils/cloudSyncService.ts-276-    userId: string;
+utils/cloudSyncService.ts-277-    branchId: string;
+utils/cloudSyncService.ts-278-    nowIso?: string;
+utils/cloudSyncService.ts-279-  }
+utils/cloudSyncService.ts-280-): SyncOutboxEntry[] {
+utils/cloudSyncService.ts-281-  const list = [...(existingOutbox || [])];
+utils/cloudSyncService.ts-282-  const nowIso = params.nowIso || getTrustedIsoTimestamp();
+utils/cloudSyncService.ts-283-  const payloadJson = JSON.stringify(params.payload);
+utils/cloudSyncService.ts-284-
+utils/cloudSyncService.ts-285-  const existingIdx = list.findIndex(
+utils/cloudSyncService.ts-286-    (entry) =>
+utils/cloudSyncService.ts-287-      entry.status !== 'synced' &&
+utils/cloudSyncService.ts-288-      entry.tableName === params.tableName &&
+utils/cloudSyncService.ts-289-      (entry.recordId === params.recordId || entry.globalId === params.globalId)
+utils/cloudSyncService.ts-290-  );
+utils/cloudSyncService.ts-291-
+utils/cloudSyncService.ts-292-  if (existingIdx >= 0) {
+utils/cloudSyncService.ts-293-    const prev = list[existingIdx];
+utils/cloudSyncService.ts-294-    const nextOp: SyncOutboxOperation =
+utils/cloudSyncService.ts-295-      prev.operation === 'INSERT' && params.operation === 'UPDATE' ? 'INSERT' : params.operation;
+utils/cloudSyncService.ts-296-    list[existingIdx] = {
+utils/cloudSyncService.ts-297-      ...prev,
+utils/cloudSyncService.ts-298-      operation: nextOp,
+~/alkahlani/Al-Kahlani System $ cd "$HOME/alkahlani/Al-Kahlani System"
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [7] دوال الصلاحيات (hasBranchPermission, resolveOwnerUserId)"
+🔍 [7] دوال الصلاحيات (hasBranchPermission, resolveOwnerUserId)
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n -A 20 "function hasBranchPermission" context/StoreContext.tsx utils/*.ts 2>/dev/null | head -30
+utils/rbacNumbering.ts:289:export function hasBranchPermission(
+utils/rbacNumbering.ts-290-  user: UserAccount | null | undefined,
+utils/rbacNumbering.ts-291-  branchId: string,
+utils/rbacNumbering.ts-292-  perm: keyof UserPermissions
+utils/rbacNumbering.ts-293-): boolean {
+utils/rbacNumbering.ts-294-  if (!user) return false;
+utils/rbacNumbering.ts-295-  if (user.role === 'admin') return true;
+utils/rbacNumbering.ts-296-  const assignment = getEffectiveBranchAssignment(user, branchId);
+utils/rbacNumbering.ts-297-  if (!assignment.isActive) return false;
+utils/rbacNumbering.ts-298-  return Boolean(assignment.permissions[perm]);
+utils/rbacNumbering.ts-299-}
+utils/rbacNumbering.ts-300-
+utils/rbacNumbering.ts-301-export function checkUserDiscountLimit(params: {
+utils/rbacNumbering.ts-302-  user: UserAccount | null | undefined;
+utils/rbacNumbering.ts-303-  branchId: string;
+utils/rbacNumbering.ts-304-  subtotal: number;
+utils/rbacNumbering.ts-305-  discountAmount: number;
+utils/rbacNumbering.ts-306-}): { ok: boolean; maxPercent: number; actualPercent: number; error?: string } {
+utils/rbacNumbering.ts-307-  const { user, branchId, subtotal, discountAmount } = params;
+utils/rbacNumbering.ts-308-  if (!user) return { ok: false, maxPercent: 0, actualPercent: 0, error: 'الرجاء تسجيل الدخول.' };
+utils/rbacNumbering.ts-309-  if (discountAmount <= 0) return { ok: true, maxPercent: 100, actualPercent: 0 };
+~/alkahlani/Al-Kahlani System $ grep -n -A 20 "function resolveOwnerUserId" context/StoreContext.tsx utils/*.ts 2>/dev/null | head -30
+utils/cloudSyncService.ts:210:export function resolveOwnerUserId(state: AppState): string {
+utils/cloudSyncService.ts-211-  const cfgId = state.settings.syncConfig?.cloudUserId?.trim();
+utils/cloudSyncService.ts-212-  if (cfgId) return cfgId;
+utils/cloudSyncService.ts-213-  const adminWithUid = state.users.find((u) => u.role === 'admin' && u.userId)?.userId;
+utils/cloudSyncService.ts-214-  if (adminWithUid) return adminWithUid;
+utils/cloudSyncService.ts-215-  const adminUser = state.users.find((u) => u.role === 'admin');
+utils/cloudSyncService.ts-216-  return adminUser?.id || 'usr-admin';
+utils/cloudSyncService.ts-217-}
+utils/cloudSyncService.ts-218-
+utils/cloudSyncService.ts-219-export function resolveTenantId(state: AppState): string {
+utils/cloudSyncService.ts-220-  const cfgTenant = state.settings.syncConfig?.tenantId?.trim();
+utils/cloudSyncService.ts-221-  if (cfgTenant) return cfgTenant;
+utils/cloudSyncService.ts-222-  return resolveOwnerUserId(state);
+utils/cloudSyncService.ts-223-}
+utils/cloudSyncService.ts-224-
+utils/cloudSyncService.ts-225-export function resolveSupabaseConfig(syncCfg?: AppState['settings']['syncConfig']): {
+utils/cloudSyncService.ts-226-  supabaseUrl: string;
+utils/cloudSyncService.ts-227-  supabaseAnonKey: string;
+utils/cloudSyncService.ts-228-} {
+utils/cloudSyncService.ts-229-  return {
+utils/cloudSyncService.ts-230-    supabaseUrl: (syncCfg?.supabaseUrl || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, ''),
+~/alkahlani/Al-Kahlani System $
+~/alkahlani/Al-Kahlani System $ echo ""
+
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ echo "🔍 [8] كيف يتم تحديد activeBranchId و currentUser"🔍 [8] كيف يتم تحديد activeBranchId و currentUser
+~/alkahlani/Al-Kahlani System $ echo "=========================================="
+==========================================
+~/alkahlani/Al-Kahlani System $ grep -n "activeBranchId\|currentUser" context/StoreContext.tsx | head -20
+225:  currentUser: UserAccount | null;
+226:  activeBranchId: string | 'all';
+807:  const [currentUserId, setCurrentUserId] = useState<string | null>(() => {
+811:  const [activeBranchId, setActiveBranchIdState] = useState<string | 'all'>(() => {
+853:  const currentUser = useMemo(
+854:    () => (currentUserId ? state.users.find((u) => u.id === currentUserId) ?? null : null),
+855:    [currentUserId, state.users]
+909:    if (!currentUser) return;
+915:    if (currentUser.role !== 'admin') {
+916:      const accessible = getUserAccessibleBranchIds(currentUser, state.branches);
+920:        setActiveBranchIdState(currentUser.branchId);
+933:    if (!currentUser) return state.branches[0]?.id ?? 'br-sanaa';
+934:    if (currentUser.role === 'admin') {
+935:      return activeBranchId === 'all' ? currentUser.branchId : activeBranchId;
+937:    const accessible = getUserAccessibleBranchIds(currentUser, state.branches);
+938:    if (activeBranchId !== 'all' && accessible.includes(activeBranchId)) {
+939:      return activeBranchId;
+941:    return currentUser.branchId;
+942:  }, [currentUser, activeBranchId, state.branches, state.settings.syncConfig?.lockedBranchId]);
+945:    if (!currentUser) {
+~/alkahlani/Al-Kahlani System $
+hlani/Al-Kahlani System $ node "$TMPDIR/check_upload.js"
+البريد: hhshh@gmail.com
+كلمة المرور: mstfy737
+✅ تم تسجيل الدخول.
+
+📊 حالة البيانات في قاعدة البيانات:
+  - branches: 1 صف (HTTP 200)
+  - users: 0 صف (HTTP 200)
+  - employees: 1 صف (HTTP 200)
+  - customers: 0 صف (HTTP 200)
+  - inventory_items: 0 صف (HTTP 200)
+  - invoices: 0 صف (HTTP 200)
+  - roles: 0 صف (HTTP 200)
+  - suppliers: 0 صف (HTTP 200)
+~/alkahlani/Al-Kahlani System $
+
+وايظا لماذا لا يستطيع المستخدم الدخول الى حسابة بعد حذف وتثبيت التطبيق لماذا لاتكون المزامنة مرتبطة بالتطبيق مباشرة ولكن من ترميكس تعمل انت راجع كل شيء بدقة 

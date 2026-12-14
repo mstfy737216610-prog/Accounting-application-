@@ -1,0 +1,104 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.alkahlani.accounting.erp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.alkahlani.accounting.erp"
+        minSdk 24
+        targetSdk 34
+        versionCode 100
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // للتوقيع التلقائي لنسخة Release في Termux أو عبر MT Manager لاحقاً
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("ALK_KEYSTORE_PATH")
+            if (ksPath != null && file(ksPath).exists()) {
+                storeFile file(ksPath)
+                storePassword System.getenv("ALK_KEYSTORE_PASS") ?: ""
+                keyAlias System.getenv("ALK_KEY_ALIAS") ?: "alkahlani"
+                keyPassword System.getenv("ALK_KEY_PASS") ?: ""
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+            minifyEnabled false
+            debuggable true
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+// منع خطأ Duplicate class بين kotlin-stdlib-1.8.22 و kotlin-stdlib-jdk7/jdk8-1.6.21
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+}
+
+// مهمة تلقائية لنسخ ملفات الويب المبنية (dist/) إلى داخل assets/www/ قبل بناء APK
+// تدعم الوضعين: المجلد المستقل (../../dist) أو جذر المستودع (../../../dist) وتحافظ على assets/www الجاهزة
+tasks.register('copyWebDist') {
+    doLast {
+        def standaloneDist = file('../../dist')
+        def rootDist = file('../../../dist')
+        def sourceDist = file("${standaloneDist}/index.html").exists() ? standaloneDist
+                : (file("${rootDist}/index.html").exists() ? rootDist : null)
+        def targetWww = file('src/main/assets/www')
+
+        if (sourceDist != null) {
+            delete(targetWww)
+            mkdir(targetWww)
+            copy {
+                from(sourceDist)
+                into(targetWww)
+            }
+            println "✅ copyWebDist: تم نسخ ملفات الويب من ${sourceDist}"
+        } else if (file("${targetWww}/index.html").exists()) {
+            println "ℹ️ copyWebDist: استخدام ملفات assets/www الجاهزة مسبقاً."
+        } else {
+            throw new GradleException(
+                "لم يتم العثور على dist/index.html ولا src/main/assets/www/index.html. نفّذ: BUILD_APK=1 npm run build"
+            )
+        }
+    }
+}
+
+preBuild.dependsOn(copyWebDist)

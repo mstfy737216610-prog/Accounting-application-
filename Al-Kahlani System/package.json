@@ -1,0 +1,35 @@
+{
+  "name": "alkahlani-accounting-erp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "الكحلاني للمحاسبة — نظام إدارة مكاتب المبيدات الزراعية متعدد الفروع",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "build:apk": "NODE_ENV=production BUILD_APK=1 vite build --mode production",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test utils/*.test.ts"
+  },
+  "dependencies": {
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "sql.js": "^1.17.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/google.maps": "^3.58.1",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.2"
+  }
+}
